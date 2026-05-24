@@ -1,4 +1,5 @@
 #include <iostream>
+#include <ctime>
 using namespace std;
 
 class Postava{
@@ -14,7 +15,32 @@ public:
     int zkusenosti;
 };
 
+class Monstrum{
+public:
+    string jmeno;
+    int Maxzivoty;
+    int Aktualnizivoty;
+    int Utok;
+    int Zlato;
+    int xp;
+    bool miniboss;
+};
+
+class HlavniBoss : public Monstrum{
+public:
+    int ZabitaMonstrum;
+    int NavstevaVesnic;
+    int PocetVylepseni;
+    int CelkovePenize;
+
+    int kapitola1_pocet;
+    int kapitola2_pocet;
+    int kapitola3_pocet;
+    int kapitola4_pocet;
+};
+
 int main(){
+srand(time(0));
 int Vyber_postavy;
 int potvrzeni;
 Postava hrac;
@@ -120,5 +146,28 @@ cout << "2 - Zmenit postavu: ";
 cin >> potvrzeni;
 
 }while(potvrzeni != 1);
-cout << hrac.jmeno << endl;
+cout << "Vybrala sis " << hrac.jmeno << endl;
+
+Monstrum goblin;
+goblin.jmeno = "Goblin";
+goblin.Maxzivoty = 8;
+goblin.Aktualnizivoty = 8;
+goblin.Utok = 3;
+goblin.Zlato = 40;
+goblin.xp = 20;
+goblin.miniboss = false;
+
+Monstrum miniboss;
+miniboss.jmeno = "Silný goblin";
+miniboss.Maxzivoty = 13;
+miniboss.Aktualnizivoty = 13;
+miniboss.Utok = 5;
+miniboss.Zlato = 60;
+miniboss.xp = 40;
+miniboss.miniboss = true;
+
+
+while(hrac.aktualniZivoty > 0 && Monstrum.Aktualnizivoty > 0){
+
+}
 }
