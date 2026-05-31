@@ -39,6 +39,134 @@ public:
     int kapitola4_pocet;
 };
 
+void souboj_monstrum(Postava& hrac, Monstrum& monstrum, int Vyber_postavy){
+while(hrac.aktualniZivoty > 0 && monstrum.Aktualnizivoty > 0)
+    bool platnaAkce = true;
+    cout << "Prisel goblin! Zautoc prvni." << endl;
+    cout << "Tvoje HP: " << hrac.aktualniZivoty << "/" << hrac.maxZivoty << endl;
+    cout << "HP" << monstrum.jmeno << ": " << monstrum.Aktualnizivoty << endl;
+    cout << "1 - Utok" << endl;
+    cout << "2 - Heal" << endl;
+    cout << "3 - Schopnost" << endl;
+    int akce;
+    cin >> akce;
+    if (akce == 1){
+        monstrum.Aktualnizivoty -= hrac.utok;
+        cout << "Zpusobil jsi " << hrac.utok << " poskozeni!";
+
+    }else if (akce == 2 || akce == 3){
+        switch(Vyber_postavy){
+        case 1:
+            if(akce == 2){
+                if (hrac.aktualniMana < 3){
+                    cout << "Nedostatek many!" << endl;
+                    platnaAkce = false;
+                }
+                hrac.aktualniMana -= 3;
+                hrac.aktualniZivoty += 2;
+                if (hrac.aktualniZivoty > hrac.maxZivoty){
+                    hrac.aktualniZivoty = hrac.maxZivoty;
+                }
+                cout << "Pouzil jsi heal! +2 zivoty" << endl;
+            }
+            else if(akce == 3){
+                if(hrac.aktualniMana < 2){
+                    cout << "Nedostatek many!";
+                    platnaAkce = false;
+                }
+                hrac.aktualniMana -= 2;
+                cout << "Pouzil jsi obranu! Dalsi utok bude zredukovan." << endl;
+            }
+            break;
+        case 2:
+            if (akce == 2){
+                if(hrac.aktualniMana < 2){
+                    cout << "Nedostatek many!" << endl;
+                    platnaAkce = false;
+                }
+                hrac.aktualniMana -= 2;
+                hrac.aktualniZivoty += 3;
+                if (hrac.aktualniZivoty > hrac.maxZivoty){
+                    hrac.aktualniZivoty = hrac.maxZivoty;
+                }
+                cout << "Pouzil jsi heal! +3 zivoty" << endl;
+                }
+            else if (akce == 3){
+                if(hrac.aktualniMana < 2){
+                    cout << "Nedostatek many!" << endl;
+                    platnaAkce = false;
+                }
+                hrac.aktualniMana -= 2;
+                monstrum.Aktualnizivoty -= 1;
+                cout << "Otraveny sip! Monstrum ztraci 1 HP kazde kolo po 3 kola." << endl;
+            }
+            break;
+        case 3:
+            if(akce == 2){
+                if(hrac.aktualniMana < 1){
+                    cout << "Nedostatek many!" << endl;
+                    platnaAkce = false;
+                }
+            hrac.aktualniMana -= 1;
+            hrac.aktualniZivoty += 2;
+            if(hrac.aktualniZivoty > hrac.maxZivoty)
+            hrac.aktualniZivoty = hrac.maxZivoty;
+            cout << "Pouzil jsi Heal! +2 HP" << endl;
+            }
+            else if(akce == 3){
+                if(hrac.aktualniMana < 3) {
+                        cout << "Nedostatek many!" << endl;
+                        platnaAkce = false;
+                    }
+                hrac.aktualniMana -= 3;
+                monstrum.Aktualnizivoty -= 2;
+                cout << "Hodil jsi nuz za 2 poskozeni!" << endl;
+                }
+            break;
+        case 4:
+            if(akce == 2) {
+                if(hrac.aktualniMana < 1) {
+                    cout << "Nedostatek many!" << endl;
+                    platnaAkce = false;
+                }
+            hrac.aktualniMana -= 1;
+            hrac.aktualniZivoty += 4;
+            if(hrac.aktualniZivoty > hrac.maxZivoty)
+            hrac.aktualniZivoty = hrac.maxZivoty;
+            cout << "Pouzil jsi Heal! +4 HP" << endl;
+            }
+            else if (akce == 3){
+                if(hrac.aktualniMana < 4) {
+                    cout << "Nedostatek many!" << endl;
+                    platnaAkce = false;
+                }
+                hrac.aktualniMana -= 4;
+                monstrum.Aktualnizivoty -= 6;
+                cout << "Hromovy uder za 6 poskozeni!" << endl;
+                }
+            break;
+        }
+    }
+    else{
+        cout << "Neplatna akce!" << endl;
+        platnaAkce = false;
+    }
+    if(monstrum.Aktualnizivoty <= 0){
+        break;
+    }
+    cout << "----Tah " << monstrum.jmeno << " ----";
+    hrac.aktualniZivoty -= monstrum.Utok;
+    cout << monstrum.jmeno << " te zasahl za " << monstrum.Utok << " poskozeni!" << endl;
+
+    if(hrac.aktualniZivoty <= 0){
+        cout << "Prohral jsi!" << endl;
+    }else{
+        cout << "Vyhral jsi souboj!" << endl;
+    }
+
+
+}
+
 int main(){
 srand(time(0));
 int Vyber_postavy;
@@ -167,7 +295,4 @@ miniboss.xp = 40;
 miniboss.miniboss = true;
 
 
-while(hrac.aktualniZivoty > 0 && Monstrum.Aktualnizivoty > 0){
-
-}
 }
