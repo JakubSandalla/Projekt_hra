@@ -2,6 +2,68 @@
 #include <ctime>
 using namespace std;
 
+void vesnice(Postava& hrac) {
+    int volba;
+    
+    cout << "\n--- VESNICE ---" << endl;
+    cout << "Tvoje zlato: " << hrac.zlato << endl;
+    cout << "HP: " << hrac.aktualniZivoty << "/" << hrac.maxZivoty << endl;
+    cout << "MANA: " << hrac.aktualniMana << "/" << hrac.maxMana << endl;
+    
+    do {
+        cout << "\nCo chces udelat?" << endl;
+        cout << "1 - Doplnit zivoty (10 zlata)" << endl;
+        cout << "2 - Vylepsit max zivoty (20 zlata)" << endl;
+        cout << "3 - Vylepsit max manu (20 zlata)" << endl;
+        cout << "4 - Vylepsit utok (30 zlata)" << endl;
+        cout << "5 - Odejit z vesnice" << endl;
+        cin >> volba;
+
+        if(volba == 1) {
+            if(hrac.zlato < 10) {
+                cout << "Nedostatek zlata!" << endl;
+            } else {
+                hrac.zlato -= 10;
+                hrac.aktualniZivoty = hrac.maxZivoty;
+                cout << "Zivoty doplneny!" << endl;
+            }
+            }
+        else if(volba == 2) {
+            if(hrac.zlato < 20) {
+                cout << "Nedostatek zlata!" << endl;
+            } else {
+                hrac.zlato -= 20;
+                hrac.maxZivoty += 2;
+                hrac.aktualniZivoty += 2;
+                cout << "Max zivoty vylepseny! +" << 2 << endl;
+            }
+        }
+        else if(volba == 3) {
+            if(hrac.zlato < 20) {
+                cout << "Nedostatek zlata!" << endl;
+            } else {
+                hrac.zlato -= 20;
+                hrac.maxMana += 1;
+                hrac.aktualniMana += 1;
+                cout << "Max mana vylepsena! +1" << endl;
+            }
+        }
+        else if(volba == 4) {
+            if(hrac.zlato < 30) {
+                cout << "Nedostatek zlata!" << endl;
+            } else {
+                hrac.zlato -= 30;
+                hrac.utok += 1;
+                cout << "Utok vylepsen! +1" << endl;
+            }
+        }
+        else if(volba != 5) {
+            cout << "Neplatna volba!" << endl;
+        }
+
+        
+}
+
 class Postava{
 public:
     string jmeno;
@@ -286,7 +348,7 @@ goblin.xp = 20;
 goblin.miniboss = false;
 
 Monstrum miniboss;
-miniboss.jmeno = "Silný goblin";
+miniboss.jmeno = "SilnÃ½ goblin";
 miniboss.Maxzivoty = 13;
 miniboss.Aktualnizivoty = 13;
 miniboss.Utok = 5;
