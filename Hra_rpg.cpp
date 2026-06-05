@@ -18,6 +18,7 @@ void vesnice(Postava& hrac) {
         cout << "4 - Vylepsit utok (30 zlata)" << endl;
         cout << "5 - Odejit z vesnice" << endl;
         cin >> volba;
+        boss.NavstevaVesnic++;
 
         if(volba == 1) {
             if(hrac.zlato < 10) {
@@ -35,6 +36,7 @@ void vesnice(Postava& hrac) {
                 hrac.zlato -= 20;
                 hrac.maxZivoty += 2;
                 hrac.aktualniZivoty += 2;
+                boss.PocetVylepseni++;
                 cout << "Max zivoty vylepseny! +" << 2 << endl;
             }
         }
@@ -45,6 +47,7 @@ void vesnice(Postava& hrac) {
                 hrac.zlato -= 20;
                 hrac.maxMana += 1;
                 hrac.aktualniMana += 1;
+                boss.PocetVylepseni++;
                 cout << "Max mana vylepsena! +1" << endl;
             }
         }
@@ -54,6 +57,7 @@ void vesnice(Postava& hrac) {
             } else {
                 hrac.zlato -= 30;
                 hrac.utok += 1;
+                boss.PocetVylepseni++;
                 cout << "Utok vylepsen! +1" << endl;
             }
         }
@@ -61,7 +65,12 @@ void vesnice(Postava& hrac) {
             cout << "Neplatna volba!" << endl;
         }
 
+        cout << "\nZlato: " << hrac.zlato << endl;
+        cout << "HP: " << hrac.aktualniZivoty << "/" << hrac.maxZivoty << endl;
         
+    } while(volba != 5);
+
+cout << "Odchazis z vesnice." << endl;
 }
 
 class Postava{
